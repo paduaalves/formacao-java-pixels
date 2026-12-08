@@ -146,6 +146,12 @@ public class Carrinho {
         return calcularSubtotal() * (1 - percentualDesconto / 100.0);
     }
 
+    // DESAFIO (slide 25): o carrinho só conhece o contrato Cupom.
+    public Double calcularTotalComCupom(Cupom cupom) {
+        Double subtotal = calcularSubtotal();
+        return subtotal - cupom.calcularDesconto(subtotal);
+    }
+
     /*
      * FRETE (aula 09): o carrinho NÃO pergunta se o produto é físico ou
      * digital. Chama calcularFrete() em cada produto e o Java executa a

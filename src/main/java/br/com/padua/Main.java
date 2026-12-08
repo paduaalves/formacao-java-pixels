@@ -97,5 +97,36 @@ public class Main {
         pedido.pagar(new PagamentoPix("ana@email.com")); // aprovado
         pedido.pagar(new PagamentoBoleto());             // já está pago
         System.out.println("Status do pedido: " + pedido.getStatus());
+
+        // 7. EXERCÍCIO 1 (slide 24): Vale-presente sem mexer no Pedido.
+        System.out.println("== Exercício 1: Vale-presente ==");
+        Carrinho carrinhoVale = new Carrinho(ana);
+        carrinhoVale.adicionar(mouse, 2);
+        carrinhoVale.adicionar(cursoJava, 1);
+        Pedido pedidoVale = carrinhoVale.finalizarCompra();
+        PagamentoValePresente vale = new PagamentoValePresente(300.0);
+        pedidoVale.pagar(vale);                              // total 359,90: saldo insuficiente
+        PagamentoValePresente valeGrande = new PagamentoValePresente(500.0);
+        pedidoVale.pagar(valeGrande);                        // aprovado
+
+        // 8. EXERCÍCIO 2 (slide 24): Painel de usuários com instanceof.
+        System.out.println("== Exercício 2: Painel de usuários ==");
+        PainelUsuarios.imprimirResumoInstanceof(usuarios);
+        PainelUsuarios.listarCargos(usuarios);
+
+        // 9. DESAFIO (slide 25): Cupom de desconto via interface.
+        System.out.println("== Desafio: Cupom de desconto ==");
+        Carrinho carrinhoCupom = new Carrinho(bia);
+        carrinhoCupom.adicionar(notebook, 1);
+        carrinhoCupom.adicionar(mouse, 1);
+        List<Cupom> cupons = new ArrayList<>();
+        cupons.add(new CupomPercentual("PIXELS10", 10.0));
+        cupons.add(new CupomValorFixo("BEMVINDO50", 50.0));
+        cupons.add(new CupomValorFixo("GIGANTE", 99999.0));
+        System.out.println("Subtotal: R$ " + String.format("%.2f", carrinhoCupom.calcularSubtotal()));
+        for (Cupom cupom : cupons) {
+            System.out.println(cupom.getCodigo() + " -> total R$ "
+                    + String.format("%.2f", carrinhoCupom.calcularTotalComCupom(cupom)));
+        }
     }
 }
