@@ -31,4 +31,7 @@ public class ProdutoFisico extends Produto {
     public Double calcularFrete() {
         return 10.0 + 2.0 * pesoKg;
     }
+
 }
+
+
