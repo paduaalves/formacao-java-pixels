@@ -25,7 +25,7 @@ import br.com.padua.exception.DadoInvalidoException;
  * public (getNome, setEmail, autenticar...), mas não enxergam os
  * atributos private da mãe: dentro de Administrador, usamos getNome().
  */
-public abstract class Usuario {
+public abstract class Usuario implements Identificavel {
 
     private Integer id;
     private String nome;
@@ -39,6 +39,7 @@ public abstract class Usuario {
         this.email = email;
     }
 
+    @Override
     public Integer getId() {
         return id;
     }

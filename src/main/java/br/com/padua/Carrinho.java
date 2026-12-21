@@ -56,14 +56,13 @@ public class Carrinho {
     }
 
     // Procura o item de um produto. Devolve null se não encontrar.
+    // STREAM: filtra os itens e pega o primeiro que combinar.
+    // (== compara referências: é o MESMO objeto Produto?)
     private ItemCarrinho buscarItem(Produto produto) {
-        for (ItemCarrinho item : itens) {
-            // == compara referências: é o MESMO objeto Produto?
-            if (item.getProduto() == produto) {
-                return item;
-            }
-        }
-        return null;
+        return itens.stream()
+                .filter(item -> item.getProduto() == produto)
+                .findFirst()
+                .orElse(null);
     }
 
     /*
@@ -130,12 +129,11 @@ public class Carrinho {
     }
 
     // Soma dos subtotais com o preço ATUAL de cada produto.
+    // STREAM: transforma cada item no seu subtotal e soma tudo.
     public Double calcularSubtotal() {
-        Double subtotal = 0.0;
-        for (ItemCarrinho item : itens) {
-            subtotal += item.getSubtotal();
-        }
-        return subtotal;
+        return itens.stream()
+                .mapToDouble(ItemCarrinho::getSubtotal)
+                .sum();
     }
 
     public Double calcularTotal() {
@@ -149,17 +147,26 @@ public class Carrinho {
     }
 
     /*
+     * LAMBDA (aula de hoje): a regra de desconto chega como PARÂMETRO.
+     * O carrinho só conhece a interface funcional RegraDeDesconto;
+     * quem chama escreve a regra na hora, sem criar uma classe nova.
+     * Mesma ideia do Cupom (aula 09), com muito menos código.
+     */
+    public Double calcularTotalComRegra(RegraDeDesconto regra) {
+        Double subtotal = calcularSubtotal();
+        return subtotal - regra.calcularDesconto(subtotal);
+    }
+
+    /*
      * FRETE (aula 09): o carrinho NÃO pergunta se o produto é físico ou
      * digital. Chama calcularFrete() em cada produto e o Java executa a
      * versão do objeto de verdade (POLIMORFISMO). Produto novo no futuro?
      * Esta conta não muda. Regra didática: frete por unidade.
      */
     public Double calcularFrete() {
-        Double frete = 0.0;
-        for (ItemCarrinho item : itens) {
-            frete += item.getProduto().calcularFrete() * item.getQuantidade();
-        }
-        return frete;
+        return itens.stream()
+                .mapToDouble(item -> item.getProduto().calcularFrete() * item.getQuantidade())
+                .sum();
     }
 
     public Double calcularTotalComFrete() {

@@ -20,7 +20,7 @@ import br.com.padua.exception.EstoqueInsuficienteException;
  *    Nada mudou aqui dentro: a filha herda tudo e sobrescreve só
  *    temEstoque e baixarEstoque.
  */
-public class Produto {
+public class Produto implements Identificavel {
 
     private Integer id;
     private String nome;
@@ -45,6 +45,7 @@ public class Produto {
 
     // ---------- GETTERS: leitura segura ----------
 
+    @Override
     public Integer getId() {
         return id;
     }
