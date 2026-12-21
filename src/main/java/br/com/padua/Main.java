@@ -18,8 +18,9 @@ import java.util.stream.Collectors;
  * 1. Interface funcional e lambda: regra de desconto como parâmetro
  * 2. Predicate, Function, Consumer e Supplier
  * 3. Streams: filter, map, sorted, sum, count, groupingBy
- * 4. Java moderno: var, List.of, record, Optional e text block
- * 5. Tudo junto: compra, pagamento e relatório com streams
+ * 4. Enums: StatusPedido no lugar de String e Boolean
+ * 5. Java moderno: var, List.of, record, Optional e text block
+ * 6. Tudo junto: compra, pagamento e relatório com streams
  */
 public class Main {
     public static void main(String[] args) {
@@ -165,8 +166,53 @@ public class Main {
         System.out.println("Carrinho com stream: subtotal R$ " + String.format("%.2f", carrinho.calcularSubtotal())
                 + " | frete R$ " + String.format("%.2f", carrinho.calcularFrete()));
 
-        // 4. JAVA MODERNO: var, List.of, record, Optional e text block
-        System.out.println("== 4. Java moderno ==");
+        // 4. ENUMS: uma lista fixa de valores (o status do pedido)
+        System.out.println("== 4. Enums ==");
+
+        // Antes: status era String e dois Boolean. Agora: um enum com 3 valores.
+        Pedido pedidoAberto = new Pedido(bruno);
+        pedidoAberto.adicionarItem(livro, 1);
+        Pedido pedidoFechado = new Pedido(bruno);
+        pedidoFechado.adicionarItem(livro, 1);
+        pedidoFechado.fechar();
+        System.out.println("Status do pedido novo: " + pedidoAberto.getStatus());
+        System.out.println("Status depois de fechar: " + pedidoFechado.getStatus());
+
+        // == funciona com enum: cada valor existe uma única vez.
+        System.out.println("Pedido novo está ABERTO? " + (pedidoAberto.getStatus() == StatusPedido.ABERTO));
+
+        // values(): todos os valores, na ordem em que foram declarados.
+        // ordinal(): a posição (começa em 0). Cada valor tem a sua descrição.
+        for (StatusPedido s : StatusPedido.values()) {
+            System.out.println("  " + s.ordinal() + " - " + s + ": " + s.getDescricao());
+        }
+
+        // valueOf: texto -> enum. Texto que não existe lança exceção.
+        StatusPedido lido = StatusPedido.valueOf("FECHADO");
+        System.out.println("valueOf(\"FECHADO\") = " + lido);
+        try {
+            StatusPedido.valueOf("ENVIADO");
+        } catch (IllegalArgumentException e) {
+            System.out.println("Status ENVIADO não existe no enum.");
+        }
+
+        // switch com enum: o compilador conhece todos os valores possíveis.
+        String aviso = switch (pedidoFechado.getStatus()) {
+            case ABERTO -> "Continue comprando.";
+            case FECHADO -> "Falta pagar.";
+            case PAGO -> "Obrigada pela compra!";
+        };
+        System.out.println("Aviso ao cliente: " + aviso);
+
+        // enum + stream: quantos pedidos em cada status?
+        List<Pedido> todosOsPedidos = List.of(pedidoAberto, pedidoFechado);
+        for (StatusPedido s : StatusPedido.values()) {
+            long quantidade = todosOsPedidos.stream().filter(p -> p.getStatus() == s).count();
+            System.out.println("Pedidos " + s + ": " + quantidade);
+        }
+
+        // 5. JAVA MODERNO: var, List.of, record, Optional e text block
+        System.out.println("== 5. Java moderno ==");
 
         // var: o compilador descobre o tipo (continua tipado, só não precisa repetir)
         var codigoCupom = "PIXELS10";
@@ -203,10 +249,11 @@ public class Main {
                 """.formatted(ana.getNome(), carrinho.getItens().size(), carrinho.calcularTotal());
         System.out.print(recibo);
 
-        // 5. TUDO JUNTO: compra, pagamento e relatório
-        System.out.println("== 5. Tudo junto ==");
+        // 6. TUDO JUNTO: compra, pagamento e relatório
+        System.out.println("== 6. Tudo junto ==");
         Pedido pedido = carrinho.finalizarCompra();
         pedido.pagar(new PagamentoPix(ana.getEmail()));
+        System.out.println("Status final do pedido de Ana: " + pedido.getStatus());
 
         List<Pedido> pedidos = List.of(pedido);
         double faturado = pedidos.stream()

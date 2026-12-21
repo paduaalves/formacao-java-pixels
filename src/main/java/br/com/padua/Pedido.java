@@ -31,37 +31,31 @@ public class Pedido {
     private Cliente cliente;                  // associação
     private List<ItemPedido> itens;           // composição
     private Double percentualDesconto;
-    private Boolean fechado;
-    private Boolean pago;
+    private StatusPedido status;              // ENUM: no lugar de String + dois Boolean
 
     public Pedido(Cliente cliente) {
         this.cliente = cliente;
         this.itens = new ArrayList<>();
         this.percentualDesconto = 0.0;
-        this.fechado = false;
-        this.pago = false;
+        this.status = StatusPedido.ABERTO;
     }
 
     public Cliente getCliente() {
         return cliente;
     }
 
+    // Fechado = qualquer status depois de ABERTO (um pedido pago continua fechado).
     public Boolean isFechado() {
-        return fechado;
+        return status != StatusPedido.ABERTO;
     }
 
     public Boolean isPago() {
-        return pago;
+        return status == StatusPedido.PAGO;
     }
 
-    public String getStatus() {
-        if (pago) {
-            return "PAGO";
-        }
-        if (fechado) {
-            return "FECHADO";
-        }
-        return "ABERTO";
+    // Antes devolvia String. Agora devolve o enum: impossível inventar um status.
+    public StatusPedido getStatus() {
+        return status;
     }
 
     public Double getPercentualDesconto() {
@@ -74,14 +68,14 @@ public class Pedido {
 
     // O ItemPedido é criado aqui dentro: composição.
     public void adicionarItem(Produto produto, Integer quantidade) {
-        if (fechado) {
+        if (!status.permiteAlteracao()) {
             throw new PedidoInvalidoException("Pedido fechado não pode receber itens.");
         }
         itens.add(new ItemPedido(produto, quantidade));
     }
 
     public void aplicarDesconto(Double percentual) {
-        if (fechado) {
+        if (!status.permiteAlteracao()) {
             throw new PedidoInvalidoException("Pedido fechado não pode receber desconto.");
         }
         this.percentualDesconto = percentual;
@@ -112,25 +106,25 @@ public class Pedido {
     /*
      * PAGAR: o Pedido só conhece o CONTRATO Pagamento.
      * Se a forma de pagamento recusar, lança PagamentoRecusadoException:
-     * a linha "this.pago = true" nem chega a rodar e o pedido continua FECHADO.
+     * a linha "this.status = PAGO" nem chega a rodar e o pedido continua FECHADO.
      */
     public void pagar(Pagamento pagamento) {
-        if (!fechado) {
+        if (status == StatusPedido.ABERTO) {
             throw new PedidoInvalidoException("Feche o pedido antes de pagar.");
         }
-        if (pago) {
+        if (status == StatusPedido.PAGO) {
             throw new PedidoInvalidoException("Pedido já está pago.");
         }
         Double valorFinal = pagamento.calcularValorFinal(calcularTotalComFrete());
         System.out.println("Pagando com " + pagamento.getNome() + ": R$ " + String.format("%.2f", valorFinal));
         pagamento.processar(valorFinal);
-        this.pago = true;
+        this.status = StatusPedido.PAGO;
         System.out.println("Pedido de " + cliente.getNome() + " PAGO.");
     }
 
     // Fechar: baixa o estoque de cada produto e trava o pedido.
     public void fechar() {
-        if (fechado) {
+        if (isFechado()) {
             throw new PedidoInvalidoException("Pedido já está fechado.");
         }
         if (itens.isEmpty()) {
@@ -140,7 +134,7 @@ public class Pedido {
             // O Pedido PEDE ao Produto. A regra de estoque mora no Produto.
             item.getProduto().baixarEstoque(item.getQuantidade());
         }
-        this.fechado = true;
+        this.status = StatusPedido.FECHADO;
         System.out.println("Pedido de " + cliente.getNome() + " fechado. Total: R$ " + String.format("%.2f", calcularTotal()));
     }
 
