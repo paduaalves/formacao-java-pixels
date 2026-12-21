@@ -7,16 +7,10 @@ import java.util.List;
  */
 public class PainelUsuarios {
 
+    // STREAM: filter + count no lugar de dois contadores e um for.
     public static void imprimirResumoInstanceof(List<Usuario> usuarios) {
-        Integer clientes = 0;
-        Integer administradores = 0;
-        for (Usuario u : usuarios) {
-            if (u instanceof Cliente) {
-                clientes++;
-            } else if (u instanceof Administrador) {
-                administradores++;
-            }
-        }
+        long clientes = usuarios.stream().filter(u -> u instanceof Cliente).count();
+        long administradores = usuarios.stream().filter(u -> u instanceof Administrador).count();
         System.out.println("Clientes: " + clientes + " | Administradores: " + administradores);
     }
 

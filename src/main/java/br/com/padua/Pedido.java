@@ -87,12 +87,11 @@ public class Pedido {
         this.percentualDesconto = percentual;
     }
 
+    // STREAM: mesma ideia do Carrinho (item -> subtotal, e soma).
     public Double calcularSubtotal() {
-        Double subtotal = 0.0;
-        for (ItemPedido item : itens) {
-            subtotal += item.getSubtotal();
-        }
-        return subtotal;
+        return itens.stream()
+                .mapToDouble(ItemPedido::getSubtotal)
+                .sum();
     }
 
     public Double calcularTotal() {
@@ -101,11 +100,9 @@ public class Pedido {
 
     // Frete do pedido: soma o frete de cada produto (polimorfismo, aula 09).
     public Double calcularFrete() {
-        Double frete = 0.0;
-        for (ItemPedido item : itens) {
-            frete += item.getProduto().calcularFrete() * item.getQuantidade();
-        }
-        return frete;
+        return itens.stream()
+                .mapToDouble(item -> item.getProduto().calcularFrete() * item.getQuantidade())
+                .sum();
     }
 
     public Double calcularTotalComFrete() {
