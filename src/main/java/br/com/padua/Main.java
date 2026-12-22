@@ -21,6 +21,7 @@ import java.util.stream.Collectors;
  * 4. Enums: StatusPedido no lugar de String e Boolean
  * 5. Java moderno: var, List.of, record, Optional e text block
  * 6. Tudo junto: compra, pagamento e relatório com streams
+ * 7. Hands-on: Lambdas nas regras
  */
 public class Main {
     public static void main(String[] args) {
@@ -262,6 +263,42 @@ public class Main {
                 .sum();
         System.out.println("Faturado em pedidos pagos (com frete): R$ " + String.format("%.2f", faturado));
         PainelUsuarios.imprimirResumoInstanceof(List.of(ana, bruno, carlos));
+
+        // 7. HANDS-ON: Lambdas nas regras
+        System.out.println("== 7. Hands-on: Lambdas nas regras ==");
+        Carrinho carrinhoHandson = new Carrinho(ana);
+        carrinhoHandson.adicionar(notebook, 1);
+        carrinhoHandson.adicionar(mouse, 2);
+
+        // Exercício 1: 20% se subtotal >= R$ 500
+        RegraDeDesconto vinteSeMais500 = subtotal -> subtotal >= 500 ? subtotal * 0.20 : 0.0;
+        System.out.println("20% se subtotal >= 500: R$ "
+                + String.format("%.2f", carrinhoHandson.calcularTotalComRegra(vinteSeMais500)));
+
+        // Exercício 2: R$ 100 de desconto, nunca maior que o subtotal
+        RegraDeDesconto cemLimitado = subtotal -> Math.min(100.0, subtotal);
+        System.out.println("R$ 100 limitado ao subtotal: R$ "
+                + String.format("%.2f", carrinhoHandson.calcularTotalComRegra(cemLimitado)));
+
+        Produto cabo = new Produto(7, "Cabo HDMI", 60.0, 1, informatica);
+        Carrinho carrinhoSessenta = new Carrinho(ana);
+        carrinhoSessenta.adicionar(cabo, 1);
+        System.out.println("R$ 100 em carrinho de R$ 60: R$ "
+                + String.format("%.2f", carrinhoSessenta.calcularTotalComRegra(cemLimitado)));
+
+        // Exercício 3: Clientes com @email.com (Predicate + Function + Consumer)
+        List<Cliente> clientesHandson = List.of(
+                ana,
+                new Cliente(2, "Bruno", "bruno@loja.org", "85988888888", "Rua B, 20", "98765432100"),
+                new Cliente(3, "Carla", "carla@email.com", "85977777777", "Rua C, 30", "11122233344"));
+        Predicate<Cliente> emailValido = c -> c.getEmail().endsWith("@email.com");
+        Function<Cliente, String> contato = c -> c.getNome() + " <" + c.getEmail() + ">";
+        Consumer<String> imprimirContato = linha -> System.out.println("  " + linha);
+        for (Cliente c : clientesHandson) {
+            if (emailValido.test(c)) {
+                imprimirContato.accept(contato.apply(c));
+            }
+        }
     }
 
     // Devolve só os produtos que passam no teste (Predicate). Escrito com for:
