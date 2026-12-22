@@ -294,11 +294,10 @@ public class Main {
         Predicate<Cliente> emailValido = c -> c.getEmail().endsWith("@email.com");
         Function<Cliente, String> contato = c -> c.getNome() + " <" + c.getEmail() + ">";
         Consumer<String> imprimirContato = linha -> System.out.println("  " + linha);
-        for (Cliente c : clientesHandson) {
-            if (emailValido.test(c)) {
-                imprimirContato.accept(contato.apply(c));
-            }
-        }
+        clientesHandson.stream()
+                .filter(emailValido)
+                .map(contato)
+                .forEach(imprimirContato);
     }
 
     // Devolve só os produtos que passam no teste (Predicate). Escrito com for:
