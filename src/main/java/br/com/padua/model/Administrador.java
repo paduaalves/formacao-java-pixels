@@ -1,4 +1,4 @@
-package br.com.padua;
+package br.com.padua.model;
 
 /*
  * ADMINISTRADOR (novo na aula 08)
@@ -28,22 +28,16 @@ public class Administrador extends Usuario {
 
     // A validação do preço continua morando no Produto (setPreco).
     public void reajustarPreco(Produto produto, Double novoPreco) {
-        Double precoAnterior = produto.getPreco();
         produto.setPreco(novoPreco);
-        System.out.println(getNome() + " reajustou " + produto.getNome()
-                + ": R$ " + String.format("%.2f", precoAnterior)
-                + " -> R$ " + String.format("%.2f", produto.getPreco()));
     }
 
     public void reporEstoque(Produto produto, Integer quantidade) {
         produto.reporEstoque(quantidade);
-        System.out.println(getNome() + " repôs " + produto.getNome() + ". Estoque: " + produto.getEstoque());
     }
 
     @Override
-    public void exibirDados() {
-        super.exibirDados();
-        System.out.println("  Administrador | cargo: " + cargo);
+    public String formatarDados() {
+        return super.formatarDados() + "\n  Administrador | cargo: " + cargo;
     }
 
     // Implementa o método abstrato de Usuario (aula 09).

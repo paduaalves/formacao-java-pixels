@@ -1,4 +1,4 @@
-package br.com.padua;
+package br.com.padua.model;
 
 import br.com.padua.exception.DadoInvalidoException;
 
@@ -67,7 +67,6 @@ public abstract class Usuario {
             throw new DadoInvalidoException("Senha recusada para " + nome + ": mínimo de 6 caracteres.");
         }
         this.senha = senha;
-        System.out.println("Senha de " + nome + " definida.");
     }
 
     // Login: confere e-mail e senha. equals compara o CONTEÚDO dos textos.
@@ -83,8 +82,9 @@ public abstract class Usuario {
      */
     public abstract String getPerfil();
 
-    // As filhas vão SOBRESCREVER este método para mostrar os próprios dados.
-    public void exibirDados() {
-        System.out.println("Usuário #" + id + ": " + nome + " <" + email + ">");
+    // As filhas sobrescrevem este método para compor a descrição de exibição.
+    // O Model devolve String; quem decide ONDE exibir (console ou JSF) é o Controller.
+    public String formatarDados() {
+        return "Usuário #" + id + ": " + nome + " <" + email + ">";
     }
 }

@@ -1,4 +1,4 @@
-package br.com.padua;
+package br.com.padua.model;
 
 /*
  * DESAFIO (slide 25): Cupom é um contrato. Cada tipo de cupom

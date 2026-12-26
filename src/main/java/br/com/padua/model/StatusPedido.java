@@ -1,4 +1,4 @@
-package br.com.padua;
+package br.com.padua.model;
 
 /*
  * ENUM: uma lista FIXA de valores possíveis.

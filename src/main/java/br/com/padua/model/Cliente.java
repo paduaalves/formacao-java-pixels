@@ -1,4 +1,4 @@
-package br.com.padua;
+package br.com.padua.model;
 
 /*
  * CLIENTE (versão da aula 08)
@@ -54,9 +54,9 @@ public class Cliente extends Usuario {
      * depois completamos com o que só o cliente tem.
      */
     @Override
-    public void exibirDados() {
-        super.exibirDados();
-        System.out.println("  Cliente | CPF " + cpf + " | tel. " + telefone + " | " + endereco);
+    public String formatarDados() {
+        return super.formatarDados()
+                + "\n  Cliente | CPF " + cpf + " | tel. " + telefone + " | " + endereco;
     }
 
     // Implementa o método abstrato de Usuario (aula 09).

@@ -1,4 +1,4 @@
-package br.com.padua;
+package br.com.padua.model;
 
 import br.com.padua.exception.DadoInvalidoException;
 import br.com.padua.exception.EstoqueInsuficienteException;
@@ -122,6 +122,5 @@ public class Produto {
             throw new DadoInvalidoException("Desconto inválido para " + this.nome + ": " + percentual + "%");
         }
         this.preco = this.preco * (1 - percentual / 100.0);
-        System.out.println("Desconto de " + percentual + "% em " + this.nome + ". Preço atual: " + this.preco);
     }
 }

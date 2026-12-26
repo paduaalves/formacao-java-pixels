@@ -1,4 +1,4 @@
-package br.com.padua;
+package br.com.padua.model;
 
 /*
  * PRODUTO FÍSICO (aula 09)

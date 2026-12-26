@@ -1,4 +1,4 @@
-package br.com.padua;
+package br.com.padua.model;
 
 /*
  * INTERFACE FUNCIONAL: tem UM único método abstrato.

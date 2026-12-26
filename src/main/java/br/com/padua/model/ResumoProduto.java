@@ -1,4 +1,4 @@
-package br.com.padua;
+package br.com.padua.model;
 
 /*
  * RECORD (Java moderno): uma classe de dados em UMA linha.

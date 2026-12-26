@@ -1,4 +1,4 @@
-package br.com.padua;
+package br.com.padua.model;
 
 import br.com.padua.exception.PagamentoRecusadoException;
 
@@ -29,13 +29,13 @@ public class PagamentoValePresente implements Pagamento {
     }
 
     @Override
-    public void processar(Double valorFinal) {
+    public String processar(Double valorFinal) {
         if (saldo < valorFinal) {
             throw new PagamentoRecusadoException("Vale-presente recusado: saldo R$ "
                     + String.format("%.2f", saldo) + " insuficiente (faltam R$ "
                     + String.format("%.2f", valorFinal - saldo) + ").");
         }
         saldo -= valorFinal;
-        System.out.println("Vale-presente aprovado. Saldo restante: R$ " + String.format("%.2f", saldo));
+        return "Vale-presente aprovado. Saldo restante: R$ " + String.format("%.2f", saldo);
     }
 }

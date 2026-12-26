@@ -1,4 +1,4 @@
-package br.com.padua;
+package br.com.padua.model;
 
 import br.com.padua.exception.DadoInvalidoException;
 import br.com.padua.exception.EstoqueInsuficienteException;
@@ -80,14 +80,12 @@ public class Carrinho {
                 throw new EstoqueInsuficienteException(produto.getNome(), totalDesejado, produto.getEstoque());
             }
             existente.aumentarQuantidade(quantidade);
-            System.out.println("+" + quantidade + " " + produto.getNome() + " (agora " + existente.getQuantidade() + ")");
             return;
         }
         if (!produto.temEstoque(quantidade)) {
             throw new EstoqueInsuficienteException(produto.getNome(), quantidade, produto.getEstoque());
         }
         itens.add(new ItemCarrinho(produto, quantidade));
-        System.out.println(quantidade + "x " + produto.getNome() + " entrou no carrinho de " + cliente.getNome() + ".");
     }
 
     public void remover(Produto produto) {
@@ -96,7 +94,6 @@ public class Carrinho {
             throw new DadoInvalidoException("Produto não está no carrinho.");
         }
         itens.remove(item);   // fora de qualquer for-each
-        System.out.println(produto.getNome() + " saiu do carrinho.");
     }
 
     // Quantidade 0 significa "tirar do carrinho".
@@ -116,7 +113,6 @@ public class Carrinho {
             throw new EstoqueInsuficienteException(produto.getNome(), novaQuantidade, produto.getEstoque());
         }
         item.definirQuantidade(novaQuantidade);
-        System.out.println(produto.getNome() + " agora com " + novaQuantidade + " unidade(s).");
     }
 
     // Desconto do CARRINHO: não mexe no Produto.
@@ -125,7 +121,6 @@ public class Carrinho {
             throw new DadoInvalidoException("Desconto inválido: " + percentual + "%");
         }
         this.percentualDesconto = percentual;
-        System.out.println("Desconto de " + percentual + "% aplicado ao carrinho.");
     }
 
     // Soma dos subtotais com o preço ATUAL de cada produto.
@@ -203,23 +198,6 @@ public class Carrinho {
 
         itens.clear();
         percentualDesconto = 0.0;
-        System.out.println("Compra finalizada. O carrinho de " + cliente.getNome() + " está vazio de novo.");
         return pedido;
-    }
-
-    public void imprimirResumo() {
-        System.out.println("----- Carrinho de " + cliente.getNome() + " -----");
-        if (itens.isEmpty()) {
-            System.out.println("(vazio)");
-        }
-        for (ItemCarrinho item : itens) {
-            System.out.println(item.getQuantidade() + "x " + item.getProduto().getNome()
-                    + " [" + item.getProduto().getCategoria().getNome() + "]"
-                    + " R$ " + String.format("%.2f", item.getProduto().getPreco())
-                    + " = R$ " + String.format("%.2f", item.getSubtotal()));
-        }
-        System.out.println("Subtotal: R$ " + String.format("%.2f", calcularSubtotal())
-                + " | Desconto: " + percentualDesconto + "%"
-                + " | Total: R$ " + String.format("%.2f", calcularTotal()));
     }
 }

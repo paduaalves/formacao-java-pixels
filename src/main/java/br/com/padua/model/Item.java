@@ -1,4 +1,4 @@
-package br.com.padua;
+package br.com.padua.model;
 
 /*
  * ITEM (aula 09): classe MÃE ABSTRATA de ItemCarrinho e ItemPedido.

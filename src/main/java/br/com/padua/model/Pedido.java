@@ -1,4 +1,4 @@
-package br.com.padua;
+package br.com.padua.model;
 
 import br.com.padua.exception.PedidoInvalidoException;
 import java.util.ArrayList;
@@ -108,7 +108,7 @@ public class Pedido {
      * Se a forma de pagamento recusar, lança PagamentoRecusadoException:
      * a linha "this.status = PAGO" nem chega a rodar e o pedido continua FECHADO.
      */
-    public void pagar(Pagamento pagamento) {
+    public String pagar(Pagamento pagamento) {
         if (status == StatusPedido.ABERTO) {
             throw new PedidoInvalidoException("Feche o pedido antes de pagar.");
         }
@@ -116,10 +116,9 @@ public class Pedido {
             throw new PedidoInvalidoException("Pedido já está pago.");
         }
         Double valorFinal = pagamento.calcularValorFinal(calcularTotalComFrete());
-        System.out.println("Pagando com " + pagamento.getNome() + ": R$ " + String.format("%.2f", valorFinal));
-        pagamento.processar(valorFinal);
+        String comprovante = pagamento.processar(valorFinal);
         this.status = StatusPedido.PAGO;
-        System.out.println("Pedido de " + cliente.getNome() + " PAGO.");
+        return comprovante;
     }
 
     // Fechar: baixa o estoque de cada produto e trava o pedido.
@@ -135,19 +134,5 @@ public class Pedido {
             item.getProduto().baixarEstoque(item.getQuantidade());
         }
         this.status = StatusPedido.FECHADO;
-        System.out.println("Pedido de " + cliente.getNome() + " fechado. Total: R$ " + String.format("%.2f", calcularTotal()));
-    }
-
-    public void imprimirResumo() {
-        System.out.println("===== Pedido de " + cliente.getNome() + " (" + getStatus() + ") =====");
-        for (ItemPedido item : itens) {
-            System.out.println(item.getQuantidade() + "x " + item.getProduto().getNome()
-                    + " [" + item.getProduto().getCategoria().getNome() + "]"
-                    + " R$ " + String.format("%.2f", item.getPrecoUnitario())
-                    + " = R$ " + String.format("%.2f", item.getSubtotal()));
-        }
-        System.out.println("Subtotal: R$ " + String.format("%.2f", calcularSubtotal())
-                + " | Desconto: " + percentualDesconto + "%"
-                + " | Total: R$ " + String.format("%.2f", calcularTotal()));
     }
 }

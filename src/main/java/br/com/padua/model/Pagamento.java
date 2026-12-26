@@ -1,4 +1,4 @@
-package br.com.padua;
+package br.com.padua.model;
 
 /*
  * PAGAMENTO (aula 09): uma INTERFACE.
@@ -31,6 +31,7 @@ public interface Pagamento {
     // Quanto o cliente realmente paga: desconto do Pix, juros do cartão...
     Double calcularValorFinal(Double valor);
 
-    // Tenta cobrar. Lança PagamentoRecusadoException se a cobrança for recusada.
-    void processar(Double valorFinal);
+    // Tenta cobrar e devolve o texto do comprovante.
+    // Lança PagamentoRecusadoException se a cobrança for recusada.
+    String processar(Double valorFinal);
 }

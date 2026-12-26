@@ -1,4 +1,6 @@
-package br.com.padua;
+package br.com.padua.model;
+
+import br.com.padua.exception.DadoInvalidoException;
 
 /*
  * PRODUTO DIGITAL (novo na aula 08)
@@ -38,6 +40,9 @@ public class ProdutoDigital extends Produto {
 
     @Override
     public void baixarEstoque(Integer quantidade) {
-        System.out.println("Download de " + getNome() + " liberado: " + linkDownload);
+        if (quantidade == null || quantidade <= 0) {
+            throw new DadoInvalidoException("Quantidade para baixa de estoque inválida: " + quantidade);
+        }
+        // Produto digital não reduz estoque físico; o link é devolvido pelo PedidoService.
     }
 }

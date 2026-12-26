@@ -1,4 +1,4 @@
-package br.com.padua;
+package br.com.padua.model;
 
 import br.com.padua.exception.PagamentoRecusadoException;
 
@@ -30,11 +30,11 @@ public class PagamentoCartao implements Pagamento {
     }
 
     @Override
-    public void processar(Double valorFinal) {
+    public String processar(Double valorFinal) {
         if (parcelas == null || parcelas < 1 || parcelas > 6) {
             throw new PagamentoRecusadoException("Cartão final " + ultimosDigitos + " recusado: parcelas de 1 a 6.");
         }
-        System.out.println("Cartão final " + ultimosDigitos + " aprovado: " + parcelas + "x de R$ "
-                + String.format("%.2f", valorFinal / parcelas));
+        return "Cartão final " + ultimosDigitos + " aprovado: " + parcelas + "x de R$ "
+                + String.format("%.2f", valorFinal / parcelas);
     }
 }
