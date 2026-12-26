@@ -1,4 +1,6 @@
-package br.com.padua;
+package br.com.padua.service;
+
+import br.com.padua.interfaces.Cupom;
 
 public class CupomPercentual implements Cupom {
 

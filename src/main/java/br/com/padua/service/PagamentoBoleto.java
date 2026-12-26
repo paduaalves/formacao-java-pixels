@@ -1,4 +1,6 @@
-package br.com.padua;
+package br.com.padua.service;
+
+import br.com.padua.interfaces.Pagamento;
 
 /*
  * BOLETO: taxa fixa de R$ 3,50. Gera o boleto e aprova o pedido
@@ -17,7 +19,7 @@ public class PagamentoBoleto implements Pagamento {
     }
 
     @Override
-    public void processar(Double valorFinal) {
-        System.out.println("Boleto de R$ " + String.format("%.2f", valorFinal) + " gerado. Vence em 3 dias.");
+    public String processar(Double valorFinal) {
+        return "Boleto de R$ " + String.format("%.2f", valorFinal) + " gerado. Vence em 3 dias.";
     }
 }
