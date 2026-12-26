@@ -70,14 +70,14 @@ public class UsuarioMain {
         // Exibição polimórfica: o model devolve String, o controller imprime
         System.out.println("Dados de um usuário cadastrado:");
         usuarioService.buscarPorEmail("ana@email.com")
-                .ifPresent(u -> System.out.println(u.formatarDados()));
+                .ifPresent(u -> System.out.println(usuarioService.formatarDados(u)));
     }
 
     private void exibirResultadoLogin(String email, String senha) {
         Optional<Usuario> autenticado = usuarioService.autenticar(email, senha);
         if (autenticado.isPresent()) {
             Usuario u = autenticado.get();
-            System.out.println("Login OK: " + u.getNome() + " [" + u.getPerfil() + "]");
+            System.out.println("Login OK: " + u.getNome() + " [" + usuarioService.obterPerfil(u) + "]");
         } else {
             System.out.println("Login recusado para " + email + ".");
         }

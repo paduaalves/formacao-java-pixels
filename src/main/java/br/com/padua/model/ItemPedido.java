@@ -1,35 +1,27 @@
 package br.com.padua.model;
 
 /*
- * ITEM DO PEDIDO
- *
- * Aula 09: FILHA de Item (abstrata). Produto e quantidade moram na mãe.
- * Aqui fica o que é só do pedido: o precoUnitario COPIADO.
- *
- * ItemCarrinho pergunta o preço ao produto toda vez (preço vivo).
- * ItemPedido copiou o número uma vez e nunca mais pergunta. Se o
- * catálogo mudar amanhã, o pedido de hoje continua igual, como uma
- * nota fiscal.
- *
- * COMPOSIÇÃO: o item é parte do Pedido. Construtor sem public:
- * quem cria é o Pedido, em adicionarItem.
+ * ENTIDADE DE MODELO (pronta para virar @Entity no Hibernate).
+ * Guarda a "foto" do preço unitário no momento da compra.
+ * Apenas atributos, construtores, getters e setters.
  */
 public class ItemPedido extends Item {
 
     private Double precoUnitario;
 
-    ItemPedido(Produto produto, Integer quantidade) {
+    public ItemPedido() {
+    }
+
+    public ItemPedido(Produto produto, Integer quantidade, Double precoUnitario) {
         super(produto, quantidade);
-        this.precoUnitario = produto.getPreco();   // copia o VALOR, não a referência
+        this.precoUnitario = precoUnitario;
     }
 
     public Double getPrecoUnitario() {
         return precoUnitario;
     }
 
-    // Implementa o método ABSTRATO de Item: usa o preço CONGELADO.
-    @Override
-    public Double getSubtotal() {
-        return precoUnitario * getQuantidade();
+    public void setPrecoUnitario(Double precoUnitario) {
+        this.precoUnitario = precoUnitario;
     }
 }

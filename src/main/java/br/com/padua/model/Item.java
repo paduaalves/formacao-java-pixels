@@ -1,28 +1,19 @@
 package br.com.padua.model;
 
 /*
- * ITEM (aula 09): classe MÃE ABSTRATA de ItemCarrinho e ItemPedido.
- *
- * Na aula 08 vimos que os dois itens repetem produto e quantidade.
- * O que é comum sobe para cá. Mas o getSubtotal NÃO sobe pronto:
- *
- *   ItemCarrinho -> preço VIVO   (pergunta ao produto agora)
- *   ItemPedido   -> preço COPIADO (valor congelado na compra)
- *
- * Cada filha calcula de um jeito, e a mãe não tem como saber qual.
- * Solução: MÉTODO ABSTRATO. A mãe diz "todo item TEM um subtotal" e
- * obriga as filhas a escreverem a conta.
- *
- * "abstract class": não dá para fazer new Item(...). Um item solto,
- * sem ser do carrinho nem do pedido, não existe na loja.
+ * CLASSE BASE DE MODELO (pronta para mapeamento de herança no Hibernate).
+ * Apenas atributos, construtores, getters e setters.
+ * Cálculos de subtotal e descrição ficam nos serviços.
  */
 public abstract class Item {
 
     private Produto produto;
     private Integer quantidade;
 
-    // Sem public: só o pacote cria itens (as filhas chamam com super).
-    Item(Produto produto, Integer quantidade) {
+    public Item() {
+    }
+
+    public Item(Produto produto, Integer quantidade) {
         this.produto = produto;
         this.quantidade = quantidade;
     }
@@ -31,21 +22,15 @@ public abstract class Item {
         return produto;
     }
 
+    public void setProduto(Produto produto) {
+        this.produto = produto;
+    }
+
     public Integer getQuantidade() {
         return quantidade;
     }
 
-    // protected: pensado para as FILHAS (ItemCarrinho muda a quantidade).
-    protected void setQuantidade(Integer quantidade) {
+    public void setQuantidade(Integer quantidade) {
         this.quantidade = quantidade;
     }
-
-    public String getDescricao() {
-        return quantidade + "x " + produto.getNome();
-    }
-
-    // MÉTODO ABSTRATO: sem corpo. Cada filha escreve a sua conta.
-    public abstract Double getSubtotal();
-
 }
-

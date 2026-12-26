@@ -1,6 +1,7 @@
-package br.com.padua.model;
+package br.com.padua.service;
 
 import br.com.padua.exception.PagamentoRecusadoException;
+import br.com.padua.interfaces.Pagamento;
 
 /*
  * EXERCÍCIO 1 (slide 24): mais uma forma de pagamento.

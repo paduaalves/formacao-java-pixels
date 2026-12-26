@@ -7,19 +7,17 @@ import br.com.padua.service.ProdutoService;
 import br.com.padua.service.UsuarioService;
 
 /*
- * PONTO DE ENTRADA INTEGRADO (visão geral das 3 camadas MVC).
+ * PONTO DE ENTRADA INTEGRADO (visão geral das camadas MVC + Service).
  *
- * Cria os serviços UMA vez e entrega para cada controller simulado.
- * Em aula, você também pode rodar CatalogoMain, UsuarioMain e
- * CarrinhoPedidoMain separadamente — exatamente como serão as páginas
- * independentes no JSF.
+ * Cria os serviços UMA vez, liga as dependências entre eles e entrega aos
+ * controllers simulados (*Main).
  */
 public class Main {
     public static void main(String[] args) {
         ProdutoService produtoService = new ProdutoService();
         UsuarioService usuarioService = new UsuarioService();
-        PedidoService pedidoService = new PedidoService();
-        CarrinhoService carrinhoService = new CarrinhoService(pedidoService);
+        PedidoService pedidoService = new PedidoService(produtoService);
+        CarrinhoService carrinhoService = new CarrinhoService(produtoService, pedidoService);
 
         CatalogoMain catalogoMain = new CatalogoMain(produtoService);
         UsuarioMain usuarioMain = new UsuarioMain(usuarioService);

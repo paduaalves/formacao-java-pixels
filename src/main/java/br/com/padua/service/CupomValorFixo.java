@@ -1,4 +1,6 @@
-package br.com.padua.model;
+package br.com.padua.service;
+
+import br.com.padua.interfaces.Cupom;
 
 public class CupomValorFixo implements Cupom {
 

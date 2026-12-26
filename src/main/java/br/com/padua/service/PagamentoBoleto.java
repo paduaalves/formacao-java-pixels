@@ -1,4 +1,6 @@
-package br.com.padua.model;
+package br.com.padua.service;
+
+import br.com.padua.interfaces.Pagamento;
 
 /*
  * BOLETO: taxa fixa de R$ 3,50. Gera o boleto e aprova o pedido

@@ -11,10 +11,9 @@ import java.util.function.Function;
 import java.util.function.Predicate;
 
 /*
- * CAMADA DE SERVIÇO: cadastro, autenticação e consultas de usuários.
+ * CAMADA DE SERVIÇO: cadastro, validação de e-mail/senha, login e consultas de usuários.
  *
- * Absorve a responsabilidade que antes estava em PainelUsuarios, agora sem
- * imprimir nada no console: devolve dados para o controller decidir como exibir.
+ * Concentra as regras que antes estavam em Usuario, Cliente, Administrador e PainelUsuarios.
  */
 public class UsuarioService {
 
@@ -24,26 +23,64 @@ public class UsuarioService {
         if (usuario == null) {
             throw new DadoInvalidoException("Usuário não pode ser nulo.");
         }
+        validarEmail(usuario.getEmail());
         if (buscarPorEmail(usuario.getEmail()).isPresent()) {
             throw new DadoInvalidoException("E-mail já cadastrado: " + usuario.getEmail());
         }
         usuarios.add(usuario);
     }
 
+    public void validarEmail(String email) {
+        if (email == null || !email.contains("@") || email.contains(" ")) {
+            throw new DadoInvalidoException("E-mail inválido: " + email);
+        }
+    }
+
+    public void atualizarEmail(Usuario usuario, String novoEmail) {
+        validarEmail(novoEmail);
+        usuario.setEmail(novoEmail);
+    }
+
     public void definirSenha(Usuario usuario, String senha) {
-        usuario.definirSenha(senha);
+        if (senha == null || senha.length() < 6) {
+            throw new DadoInvalidoException("Senha recusada para " + usuario.getNome() + ": mínimo de 6 caracteres.");
+        }
+        usuario.setSenha(senha);
     }
 
     public Optional<Usuario> buscarPorEmail(String email) {
         return usuarios.stream()
-                .filter(u -> u.getEmail().equalsIgnoreCase(email))
+                .filter(u -> u.getEmail() != null && u.getEmail().equalsIgnoreCase(email))
                 .findFirst();
     }
 
     public Optional<Usuario> autenticar(String email, String senha) {
         return usuarios.stream()
-                .filter(u -> u.autenticar(email, senha))
+                .filter(u -> u.getSenha() != null
+                        && u.getEmail().equals(email)
+                        && u.getSenha().equals(senha))
                 .findFirst();
+    }
+
+    public String obterPerfil(Usuario usuario) {
+        if (usuario instanceof Cliente) {
+            return "CLIENTE";
+        }
+        if (usuario instanceof Administrador) {
+            return "ADMINISTRADOR";
+        }
+        return "USUARIO";
+    }
+
+    public String formatarDados(Usuario usuario) {
+        String base = "Usuário #" + usuario.getId() + ": " + usuario.getNome() + " <" + usuario.getEmail() + ">";
+        if (usuario instanceof Cliente c) {
+            return base + "\n  Cliente | CPF " + c.getCpf() + " | tel. " + c.getTelefone() + " | " + c.getEndereco();
+        }
+        if (usuario instanceof Administrador a) {
+            return base + "\n  Administrador | cargo: " + a.getCargo();
+        }
+        return base;
     }
 
     public List<Usuario> listarTodos() {
@@ -72,7 +109,6 @@ public class UsuarioService {
         return cargos;
     }
 
-    // Reaproveita o encadeamento Predicate + Function visto em Lambdas e Streams.
     public List<String> listarContatosPorDominio(String dominio) {
         Predicate<Cliente> emailValido = c -> c.getEmail().endsWith(dominio);
         Function<Cliente, String> contato = c -> c.getNome() + " <" + c.getEmail() + ">";

@@ -1,6 +1,7 @@
-package br.com.padua.model;
+package br.com.padua.service;
 
 import br.com.padua.exception.PagamentoRecusadoException;
+import br.com.padua.interfaces.Pagamento;
 
 /*
  * PIX: 5% de desconto. Aprovação na hora.

@@ -1,6 +1,7 @@
-package br.com.padua.model;
+package br.com.padua.service;
 
 import br.com.padua.exception.PagamentoRecusadoException;
+import br.com.padua.interfaces.Pagamento;
 
 /*
  * CARTÃO DE CRÉDITO: até 3x sem juros; de 4x a 6x, 5% de juros no total;
